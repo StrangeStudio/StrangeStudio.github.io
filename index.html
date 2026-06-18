@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --ink: #1a1208;
+  --cream: #f5ead8;
+  --honey: #c8843a;
+  --gold: #e8a84c;
+  --warm-dark: #221a0e;
+  --muted: #8a7560;
+}
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  border-bottom: 0.5px solid rgba(200,132,58,0.2);
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(26,18,8,0.95);
+  backdrop-filter: blur(8px);
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--cream); }
+.nav-cta {
+  background: var(--honey);
+  color: var(--ink);
+  border: none;
+  padding: 0.6rem 1.4rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--gold); }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 88vh;
+  padding: 0 3rem;
+  align-items: center;
+  gap: 2rem;
+}
+.hero-text { padding: 4rem 0; }
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--honey);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.eyebrow::before { content: ''; display: block; width: 2rem; height: 0.5px; background: var(--honey); }
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: 1.05;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+h1 em { color: var(--gold); font-style: italic; }
+.hero-body {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  max-width: 38ch;
+  margin-bottom: 2.5rem;
+}
+.hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--honey);
+  color: var(--ink);
+  border: none;
+  padding: 0.85rem 2rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.btn-primary:hover { background: var(--gold); }
+.btn-ghost {
+  background: transparent;
+  color: var(--cream);
+  border: 0.5px solid rgba(200,132,58,0.4);
+  padding: 0.85rem 2rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  font-weight: 400;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--honey); color: var(--gold); }
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 0;
+}
+.bread-wrap {
+  position: relative;
+  width: 360px;
+  height: 360px;
+}
+.glow-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,132,58,0.12) 0%, transparent 70%);
+  animation: pulse 4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+
+.marquee-strip {
+  background: var(--honey);
+  padding: 0.75rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-inner {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+}
+.marquee-inner span {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 500;
+  margin: 0 2rem;
+}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+section.menu {
+  padding: 6rem 3rem;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3rem;
+  border-bottom: 0.5px solid rgba(200,132,58,0.15);
+  padding-bottom: 1.5rem;
+}
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  color: var(--cream);
+  font-weight: 400;
+}
+h2 em { color: var(--gold); font-style: italic; }
+.see-all { color: var(--honey); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-bottom: 0.5px solid var(--honey); padding-bottom: 2px; }
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1px;
+  border: 0.5px solid rgba(200,132,58,0.15);
+}
+.item-card {
+  padding: 2rem;
+  background: var(--warm-dark);
+  transition: background 0.25s;
+  cursor: pointer;
+}
+.item-card:hover { background: #2a2010; }
+.item-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1.5rem;
+}
+.item-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+.item-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.6; margin-bottom: 1.25rem; }
+.item-price { color: var(--gold); font-size: 1rem; font-weight: 500; }
+.item-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--honey);
+  border: 0.5px solid rgba(200,132,58,0.4);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+}
+
+section.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 60vh;
+}
+.story-text {
+  padding: 5rem 3rem;
+  background: var(--warm-dark);
+  border-top: 0.5px solid rgba(200,132,58,0.15);
+}
+.story-visual {
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  border-top: 0.5px solid rgba(200,132,58,0.15);
+}
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem; }
+.stat { border-left: 2px solid var(--honey); padding-left: 1rem; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); font-weight: 700; }
+.stat-label { color: var(--muted); font-size: 0.8rem; margin-top: 0.25rem; }
+p.body { color: var(--muted); line-height: 1.9; margin-top: 1rem; font-size: 0.95rem; }
+
+section.hours {
+  padding: 5rem 3rem;
+  border-top: 0.5px solid rgba(200,132,58,0.15);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.hours-table { width: 100%; }
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 0.5px solid rgba(200,132,58,0.1);
+  font-size: 0.9rem;
+}
+.hours-day { color: var(--muted); }
+.hours-time { color: var(--cream); }
+.today { color: var(--gold); font-weight: 500; }
+.today-badge {
+  font-size: 0.65rem;
+  background: rgba(200,132,58,0.15);
+  color: var(--honey);
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  margin-left: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.contact-block { display: flex; flex-direction: column; gap: 1.25rem; }
+.contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+.contact-icon { color: var(--honey); font-size: 1rem; margin-top: 2px; flex-shrink: 0; }
+.contact-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.2rem; }
+.contact-val { color: var(--cream); font-size: 0.95rem; }
+
+footer {
+  padding: 2rem 3rem;
+  border-top: 0.5px solid rgba(200,132,58,0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); }
+.footer-note { color: var(--muted); font-size: 0.8rem; }
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding: 2rem 1.5rem; min-height: auto; }
+  .hero-visual { display: none; }
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  section.menu, section.hours { padding: 3rem 1.5rem; }
+  section.story { grid-template-columns: 1fr; }
+  .story-text { padding: 3rem 1.5rem; }
+  .story-visual { display: none; }
+  section.hours { grid-template-columns: 1fr; }
+  footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Mille & Farine</div>
+  <ul class="nav-links">
+    <li><a href="#">Menu</a></li>
+    <li><a href="#">Our Story</a></li>
+    <li><a href="#">Visit</a></li>
+    <li><a href="#">Catering</a></li>
+  </ul>
+  <button class="nav-cta">Order Now</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Est. 2009 · Artisan Bakery</p>
+    <h1>Baked with <em>devotion,</em><br>eaten with joy.</h1>
+    <p class="hero-body">Every loaf, tart, and pastry carries the patience of a slow ferment and the warmth of a stone oven. Real flour. Real butter. No shortcuts.</p>
+    <div class="hero-actions">
+      <button class="btn-primary">View Full Menu</button>
+      <button class="btn-ghost">Our Story</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="bread-wrap">
+      <div class="glow-ring"></div>
+      <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;animation:rise 6s ease-in-out infinite;">
+        <style>@keyframes rise { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }</style>
+        <defs>
+          <radialGradient id="bg" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#2a1c0a"/>
+            <stop offset="100%" stop-color="#1a1208"/>
+          </radialGradient>
+        </defs>
+        <circle cx="180" cy="180" r="160" fill="url(#bg)" stroke="rgba(200,132,58,0.2)" stroke-width="0.5"/>
+        <!-- Plate -->
+        <ellipse cx="180" cy="272" rx="110" ry="12" fill="#2d1e0a" stroke="#c8843a" stroke-width="0.5"/>
+        <!-- Bread loaf body -->
+        <path d="M90 220 Q90 155 180 145 Q270 155 270 220 Q270 255 180 260 Q90 255 90 220Z" fill="#9a5e1a"/>
+        <!-- Crust top -->
+        <path d="M100 215 Q100 155 180 148 Q260 155 260 215 Q230 230 180 232 Q130 230 100 215Z" fill="#c87d2a"/>
+        <!-- Crust highlight -->
+        <path d="M120 190 Q130 162 180 158 Q230 162 240 190 Q220 200 180 202 Q140 200 120 190Z" fill="#e8963a"/>
+        <!-- Score lines -->
+        <line x1="180" y1="152" x2="180" y2="232" stroke="#9a5e1a" stroke-width="1.5" opacity="0.6"/>
+        <path d="M148 160 Q148 230 150 232" stroke="#9a5e1a" stroke-width="1" fill="none" opacity="0.5"/>
+        <path d="M212 160 Q212 230 210 232" stroke="#9a5e1a" stroke-width="1" fill="none" opacity="0.5"/>
+        <!-- Decorative wheat -->
+        <g transform="translate(48,120)" opacity="0.7">
+          <line x1="0" y1="60" x2="0" y2="0" stroke="#c8843a" stroke-width="1.5"/>
+          <ellipse cx="-5" cy="48" rx="5" ry="8" fill="#c8843a" transform="rotate(-30 -5 48)"/>
+          <ellipse cx="5" cy="40" rx="5" ry="8" fill="#c8843a" transform="rotate(30 5 40)"/>
+          <ellipse cx="-5" cy="30" rx="5" ry="8" fill="#c8843a" transform="rotate(-30 -5 30)"/>
+          <ellipse cx="5" cy="22" rx="5" ry="8" fill="#c8843a" transform="rotate(30 5 22)"/>
+        </g>
+        <g transform="translate(302,115)" opacity="0.7">
+          <line x1="0" y1="60" x2="0" y2="0" stroke="#c8843a" stroke-width="1.5"/>
+          <ellipse cx="-5" cy="48" rx="5" ry="8" fill="#c8843a" transform="rotate(-30 -5 48)"/>
+          <ellipse cx="5" cy="40" rx="5" ry="8" fill="#c8843a" transform="rotate(30 5 40)"/>
+          <ellipse cx="-5" cy="30" rx="5" ry="8" fill="#c8843a" transform="rotate(-30 -5 30)"/>
+          <ellipse cx="5" cy="22" rx="5" ry="8" fill="#c8843a" transform="rotate(30 5 22)"/>
+        </g>
+        <!-- Stars / crumbs -->
+        <circle cx="140" cy="120" r="1.5" fill="#e8963a" opacity="0.5"/>
+        <circle cx="220" cy="110" r="1" fill="#e8963a" opacity="0.4"/>
+        <circle cx="100" cy="150" r="1" fill="#e8963a" opacity="0.3"/>
+        <circle cx="260" cy="145" r="1.5" fill="#e8963a" opacity="0.4"/>
+        <!-- Text -->
+        <text x="180" y="310" text-anchor="middle" font-family="'Playfair Display', serif" font-size="13" fill="#c8843a" letter-spacing="4" opacity="0.8">MILLE &amp; FARINE</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Sourdough Loaves</span><span>·</span><span>Butter Croissants</span><span>·</span><span>Seasonal Tarts</span><span>·</span><span>Rye &amp; Caraway</span><span>·</span><span>Pain au Chocolat</span><span>·</span><span>Kouign-Amann</span><span>·</span><span>Brioche</span><span>·</span><span>Focaccia</span><span>·</span>
+    <span>Sourdough Loaves</span><span>·</span><span>Butter Croissants</span><span>·</span><span>Seasonal Tarts</span><span>·</span><span>Rye &amp; Caraway</span><span>·</span><span>Pain au Chocolat</span><span>·</span><span>Kouign-Amann</span><span>·</span><span>Brioche</span><span>·</span><span>Focaccia</span><span>·</span>
+  </div>
+</div>
+
+<section class="menu">
+  <div class="section-header">
+    <h2>Today's <em>Bake</em></h2>
+    <a href="#" class="see-all">Full menu →</a>
+  </div>
+  <div class="items-grid">
+    <div class="item-card">
+      <svg class="item-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 34 Q10 20 28 17 Q46 20 46 34 Q46 42 28 44 Q10 42 10 34Z" fill="#9a5e1a"/>
+        <path d="M12 32 Q12 20 28 18 Q44 20 44 32 Q38 38 28 39 Q18 38 12 32Z" fill="#c87d2a"/>
+        <line x1="28" y1="19" x2="28" y2="39" stroke="#9a5e1a" stroke-width="1"/>
+      </svg>
+      <div class="item-tag">Signature</div>
+      <div class="item-name">Country Sourdough</div>
+      <p class="item-desc">72-hour cold ferment, stone-baked. Chewy crumb, crackling crust with a deep golden tang.</p>
+      <div class="item-price">₹480</div>
+    </div>
+    <div class="item-card">
+      <svg class="item-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 32 Q18 14 28 14 Q38 14 42 32 Q38 36 28 36 Q18 36 14 32Z" fill="#e8963a" opacity="0.9"/>
+        <path d="M16 30 Q20 18 28 18 Q36 18 40 30 Q36 34 28 34 Q20 34 16 30Z" fill="#f5b86a"/>
+        <circle cx="28" cy="26" r="4" fill="#c87d2a" opacity="0.5"/>
+      </svg>
+      <div class="item-tag">Morning Special</div>
+      <div class="item-name">Butter Croissant</div>
+      <p class="item-desc">27 layers of French butter laminated into pure, shattering pastry. Made at 4am, gone by 10.</p>
+      <div class="item-price">₹160</div>
+    </div>
+    <div class="item-card">
+      <svg class="item-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="28" cy="28" r="18" fill="#9a5e1a"/>
+        <circle cx="28" cy="28" r="15" fill="#c87d2a"/>
+        <ellipse cx="28" cy="24" rx="8" ry="5" fill="#e8963a" opacity="0.7"/>
+        <circle cx="24" cy="26" r="2" fill="#7a3a10"/>
+        <circle cx="32" cy="24" r="2" fill="#7a3a10"/>
+        <circle cx="28" cy="30" r="2" fill="#7a3a10"/>
+      </svg>
+      <div class="item-tag">Seasonal</div>
+      <div class="item-name">Apricot Frangipane Tart</div>
+      <p class="item-desc">Brown butter almond cream, late-season apricots, short pastry shell baked to a biscuit snap.</p>
+      <div class="item-price">₹320</div>
+    </div>
+    <div class="item-card">
+      <svg class="item-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="12" y="24" width="32" height="18" rx="3" fill="#9a5e1a"/>
+        <rect x="12" y="24" width="32" height="10" rx="3" fill="#c87d2a"/>
+        <rect x="10" y="32" width="36" height="4" rx="1" fill="#9a5e1a" opacity="0.5"/>
+        <rect x="14" y="18" width="28" height="10" rx="3" fill="#e8963a"/>
+      </svg>
+      <div class="item-tag">Classic</div>
+      <div class="item-name">Pain au Chocolat</div>
+      <p class="item-desc">Dark Valrhona batons wrapped in the same buttery dough as our croissant. Warm, always.</p>
+      <div class="item-price">₹190</div>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="story-text">
+    <p class="eyebrow" style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--honey);margin-bottom:1rem;display:flex;align-items:center;gap:0.75rem;"><span style="display:block;width:1.5rem;height:0.5px;background:var(--honey);"></span>Who We Are</p>
+    <h2>A kitchen that<br>never <em>hurries.</em></h2>
+    <p class="body">Mille &amp; Farine was born from a stubborn belief: that bread deserves the same patience a good book does. Our starters are older than most of our customers. We measure nothing in a rush.</p>
+    <p class="body" style="margin-top:0.75rem;">We work with four local farms, one salt marsh, and a single French butter cooperative. Seasonal means genuinely seasonal — if the apricots aren't right, the tart waits.</p>
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-num">15</div><div class="stat-label">Years baking</div></div>
+      <div class="stat"><div class="stat-num">72h</div><div class="stat-label">Minimum ferment</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Local farm partners</div></div>
+      <div class="stat"><div class="stat-num">6am</div><div class="stat-label">Doors open daily</div></div>
+    </div>
+  </div>
+  <div class="story-visual">
+    <svg viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:260px;">
+      <!-- Oven illustration -->
+      <rect x="40" y="80" width="200" height="180" rx="6" fill="#2d1e0a" stroke="rgba(200,132,58,0.3)" stroke-width="0.5"/>
+      <rect x="55" y="95" width="170" height="110" rx="4" fill="#1a1208" stroke="rgba(200,132,58,0.2)" stroke-width="0.5"/>
+      <!-- Oven glow -->
+      <rect x="55" y="95" width="170" height="110" rx="4" fill="url(#glow2)"/>
+      <defs>
+        <radialGradient id="glow2" cx="50%" cy="60%">
+          <stop offset="0%" stop-color="rgba(232,150,58,0.2)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+      </defs>
+      <!-- Bread in oven -->
+      <path d="M80 160 Q80 130 140 126 Q200 130 200 160 Q200 175 140 177 Q80 175 80 160Z" fill="#9a5e1a"/>
+      <path d="M85 157 Q85 132 140 129 Q195 132 195 157 Q175 167 140 168 Q105 167 85 157Z" fill="#c87d2a"/>
+      <path d="M100 148 Q110 133 140 131 Q170 133 180 148" stroke="#e8963a" stroke-width="1.5" fill="none"/>
+      <!-- Oven door handle -->
+      <rect x="115" y="213" width="50" height="6" rx="3" fill="#c8843a" opacity="0.7"/>
+      <!-- Control panel -->
+      <circle cx="80" cy="235" r="8" fill="#2d1e0a" stroke="#c8843a" stroke-width="1"/>
+      <circle cx="80" cy="235" r="3" fill="#c8843a" opacity="0.8"/>
+      <circle cx="200" cy="235" r="8" fill="#2d1e0a" stroke="#c8843a" stroke-width="1"/>
+      <circle cx="200" cy="235" r="3" fill="#c8843a" opacity="0.8"/>
+      <!-- Steam -->
+      <path d="M120 90 Q118 78 122 66 Q126 54 124 42" stroke="#c8843a" stroke-width="1" fill="none" opacity="0.4" stroke-dasharray="3,3"/>
+      <path d="M140 86 Q138 72 142 58 Q146 44 144 30" stroke="#c8843a" stroke-width="1" fill="none" opacity="0.4" stroke-dasharray="3,3"/>
+      <path d="M160 90 Q158 76 162 62 Q166 48 164 36" stroke="#c8843a" stroke-width="1" fill="none" opacity="0.4" stroke-dasharray="3,3"/>
+      <!-- Legs -->
+      <rect x="60" y="258" width="12" height="30" rx="3" fill="#2d1e0a" stroke="rgba(200,132,58,0.2)" stroke-width="0.5"/>
+      <rect x="208" y="258" width="12" height="30" rx="3" fill="#2d1e0a" stroke="rgba(200,132,58,0.2)" stroke-width="0.5"/>
+      <text x="140" y="310" text-anchor="middle" font-family="'Inter', sans-serif" font-size="10" fill="rgba(200,132,58,0.5)" letter-spacing="3">BOULANGERIE</text>
+    </svg>
+  </div>
+</section>
+
+<section class="hours">
+  <div>
+    <h2 style="margin-bottom:2rem;">Hours &amp; <em>Visit</em></h2>
+    <div class="hours-table">
+      <div class="hours-row">
+        <span class="hours-day today">Thursday <span class="today-badge">Today</span></span>
+        <span class="hours-time today">6:00 am – 7:00 pm</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Friday</span>
+        <span class="hours-time">6:00 am – 7:00 pm</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Saturday</span>
+        <span class="hours-time">6:00 am – 8:00 pm</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Sunday</span>
+        <span class="hours-time">7:00 am – 4:00 pm</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Monday – Wednesday</span>
+        <span class="hours-time">6:00 am – 6:00 pm</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <h2 style="margin-bottom:2rem;">Get in <em>Touch</em></h2>
+    <div class="contact-block">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div><div class="contact-label">Location</div><div class="contact-val">14, Lodhi Colony Market<br>New Delhi, 110003</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div><div class="contact-label">Phone</div><div class="contact-val">+91 98100 44271</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div><div class="contact-label">Email</div><div class="contact-val">hello@milleetfarine.in</div></div>
+      </div>
+    </div>
+    <button class="btn-primary" style="margin-top:2rem;">Order for Pickup</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Mille &amp; Farine</div>
+  <div class="footer-note">© 2026 · Handmade daily in Delhi · No preservatives, no compromises</div>
+</footer>
+
+</body>
+</html>
